@@ -20,9 +20,9 @@ export const getUsers = async (req: Request, res: Response) => {
   }
 };
 
-export const getUserById = (req: Request, res: Response) => {
+export const getUserById = async (req: Request, res: Response) => {
   const id = req.params.id as string;
-  const userFiltered = repository.findById(parseInt(id));
+  const userFiltered = await repository.findById(parseInt(id));
 
   if (userFiltered) {
     res.status(200).json({ message: "Usuario encontrado", data: userFiltered });
