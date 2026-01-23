@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Alice Johnson",
+    "email": "alice@mail.com",
+    "createdAt": "2023-01-15T10:20:30Z",
+    "isActive": true,
+    "roles": ["admin"]
+  },
+  {
+    "id": 3,
+    "name": "Charlie Davis",
+    "email": "charlie@mail.com",
+    "createdAt": "2023-03-10T09:15:45Z",
+    "isActive": true,
+    "roles": ["user"]
+  },
+  {
+    "id": 4,
+    "name": "Yeison Henao",
+    "email": "yeison@mail.com",
+    "createdAt": "2023-03-10T09:15:45Z",
+    "isActive": true,
+    "roles": ["guest"]
+  }
+]
