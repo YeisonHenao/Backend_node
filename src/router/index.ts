@@ -1,8 +1,10 @@
-import userRouter from './user';
-import express from 'express';
+import express from "express";
+import authRouter from "./auth";
+import userRouter from "./user";
 
 const router = express.Router();
 
-router.use('/users', userRouter);
+router.use("/users", userRouter);
+router.use("/auth", authRouter);
 
 export default router;
