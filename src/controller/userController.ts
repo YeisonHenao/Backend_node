@@ -35,7 +35,6 @@ export const createUser = async (req: Request, res: Response) => {
   try {
     const userData = req.body;
     const newUser = await repository.create(userData);
-    console.log(newUser);
     return res
       .status(201)
       .json({ message: "Usuario creado exitosamente", data: newUser });

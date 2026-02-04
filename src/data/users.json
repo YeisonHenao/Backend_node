@@ -5,22 +5,28 @@
     "email": "alice@mail.com",
     "createdAt": "2023-01-15T10:20:30Z",
     "isActive": true,
-    "roles": ["admin"]
+    "roles": [
+      "admin"
+    ]
   },
   {
     "id": 3,
-    "name": "Charlie Davis",
-    "email": "charlie@mail.com",
-    "createdAt": "2023-03-10T09:15:45Z",
+    "name": "Yeison Henao",
+    "email": "correo@correo.com",
+    "createdAt": "2026-02-04T01:49:49.083Z",
     "isActive": true,
-    "roles": ["user"]
+    "roles": [
+      "admin"
+    ]
   },
   {
     "id": 4,
-    "name": "Yeison Henao",
-    "email": "yeison@mail.com",
-    "createdAt": "2023-03-10T09:15:45Z",
+    "name": "Usuario actualizado",
+    "email": "nuevocorreo@correo.com",
+    "createdAt": "2026-02-04T01:49:49.083Z",
     "isActive": true,
-    "roles": ["guest"]
+    "roles": [
+      "user"
+    ]
   }
 ]

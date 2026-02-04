@@ -2,6 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { AuthInterface } from "../interfaces/auth.interface";
 import { UserAuth } from "../types/auth.type";
+import { encryptedInfo , compareEncryptedValues } from "../utils/bcrypt";
 
 const usersFilePath = path.join(__dirname, "../data/auth.json");
 

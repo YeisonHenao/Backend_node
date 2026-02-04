@@ -6,47 +6,76 @@ import { User } from "../types/user.type";
 const usersFilePath = path.join(__dirname, "../data/users.json");
 
 export class UserRepository implements UserInterface {
-  private users: User[] = JSON.parse(fs.readFileSync(usersFilePath, "utf-8"));
+  
+  // Lee el JSON directamente cada vez
+  private readFile(): User[] {
+    const raw = fs.readFileSync(usersFilePath, "utf-8");
+    return JSON.parse(raw) as User[];
+  }
+
+  // Escribe el archivo reescribiendo todo
+  private writeFile(users: User[]) {
+    fs.writeFileSync(usersFilePath, JSON.stringify(users, null, 2), "utf-8");
+  }
 
   async findAll(): Promise<User[]> {
-    return this.users;
+    return this.readFile();
   }
 
   async findById(id: number): Promise<User | null> {
-    const user = this.users.find((u) => u.id === id);
+    const users = this.readFile();
+    const user = users.find((u) => u.id === id);
     return user || null;
   }
 
   async create(userData: Partial<User>): Promise<User> {
+    const users = this.readFile();
+
     const newUser: User = {
-      id: this.users.length + 1,
+      id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
       name: userData.name || "Unnamed",
       email: userData.email || "",
       createdAt: new Date(),
-      isActive: userData.isActive || true,
+      isActive: userData.isActive ?? true,
       roles: userData.roles || [],
     };
-    this.users.push(newUser);
-    fs.writeFileSync(usersFilePath, JSON.stringify(this.users, null, 2));
+
+    users.push(newUser);
+    this.writeFile(users);
+
     return newUser;
   }
 
   async updateById(id: number, userData: Partial<User>): Promise<User | null> {
-    const userIndex = this.users.findIndex((u) => u.id === id);
+    const users = this.readFile();
+
+    const userIndex = users.findIndex((u) => u.id === id);
+
     if (userIndex === -1) return null;
 
-    const updatedUser = { ...this.users[userIndex], ...userData };
-    this.users[userIndex] = updatedUser;
-    fs.writeFileSync(usersFilePath, JSON.stringify(this.users, null, 2));
+    // Fusiona el objeto existente con los nuevos datos
+    const existingUser = users[userIndex];
+    const updatedUser: User = {
+      ...existingUser,
+      ...userData,
+      id: existingUser.id,
+    };
+
+    users[userIndex] = updatedUser;
+
+    this.writeFile(users);
+
     return updatedUser;
   }
 
   async deleteById(id: number): Promise<boolean> {
-    const userIndex = this.users.findIndex((u) => u.id === id);
+    const users = this.readFile();
+
+    const userIndex = users.findIndex((u) => u.id === id);
     if (userIndex === -1) return false;
 
-    this.users.splice(userIndex, 1);
-    fs.writeFileSync(usersFilePath, JSON.stringify(this.users, null, 2));
+    users.splice(userIndex, 1);
+    this.writeFile(users);
     return true;
   }
 }
