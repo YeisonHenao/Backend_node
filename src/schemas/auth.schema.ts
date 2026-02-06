@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { UserAuth } from "../types/auth.type";
+import { UserAuth } from "../types/auth/auth.type";
 
 export const loginSchema = z.object({
   email: z.string().email("El correo electrónico no es válido"),

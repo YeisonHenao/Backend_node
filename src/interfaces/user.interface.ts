@@ -1,4 +1,4 @@
-import { User } from "../types/user.type";
+import { User } from "../types/user/user.type";
 
 export interface UserInterface {
   findAll(): Promise<User[]>;

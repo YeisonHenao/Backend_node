@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { UserInterface } from "../interfaces/user.interface";
-import { User } from "../types/user.type";
+import { User } from "../types/user/user.type";
 
 const usersFilePath = path.join(__dirname, "../data/users.json");
 

@@ -1,4 +1,4 @@
-import { UserAuth } from "../types/auth.type";
+import { UserAuth } from "../types/auth/auth.type";
 
 export interface AuthInterface {
   loginUser(email: string, password: string): Promise<UserAuth | null>;

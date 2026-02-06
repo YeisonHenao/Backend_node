@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { userRoles } from "../types/roles.enum";
+import { userRoles } from "../types/user/roles.enum";
 
 // Valores válidos del enum de roles
 const validRoles = Object.values(userRoles) as [string, ...string[]];

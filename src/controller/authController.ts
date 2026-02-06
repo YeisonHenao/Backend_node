@@ -17,3 +17,14 @@ export const loginUser = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Internal server error", error });
   }
 };
+
+export const registerUser = async (req: Request, res: Response) => {
+  const { name, email, password, roles } = req.body;
+
+  try {
+    const newUser = await authRepository.createUser({ name, email, password, roles });
+    res.status(201).json({ message: "User registered successfully", user: newUser });
+  } catch (error) {
+    res.status(500).json({ message: "Internal server error", error });
+  }
+}
