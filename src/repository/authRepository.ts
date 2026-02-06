@@ -3,26 +3,43 @@ import * as path from "path";
 import { AuthInterface } from "../interfaces/auth.interface";
 import { UserAuth } from "../types/auth/auth.type";
 import { encryptedInfo, compareEncryptedValues } from "../utils/bcrypt";
+import { prisma } from "../lib/prisma";
+import { signToken } from "../lib/jwt";
+import { User } from "@prisma/client";
 
 const usersFilePath = path.join(__dirname, "../data/auth.json");
 
-// Ensure the data directory and auth.json file exist
 export class AuthRepository implements AuthInterface {
   private users: UserAuth[] = JSON.parse(
     fs.readFileSync(usersFilePath, "utf-8"),
   );
 
-  // Method to login a user
-  async loginUser(email: string, password: string): Promise<UserAuth | null> {
-    let passwordMatch
-    const user = this.users.find(
-      (u) => u.email === email && (passwordMatch = compareEncryptedValues(password, u.password)),
-    );
-    return user || null;
+  async loginUser(email: string, password: string): Promise<User | null> {
+    try {
+      const user = await prisma.user.findUnique({
+        where: { email: email },
+      });
+
+      if (!user) {
+        return null;
+      }
+
+      if (!await compareEncryptedValues(password, user.password)) {
+        return null;
+      }
+
+      const token = signToken({ userId: String(user.id), email: user.email });
+      (user as any).token = token;
+
+      return user;
+    } catch (error) {
+      return null;
+    }
   }
 
-  // Method to create a new user
-  async createUser(entityUser: Omit<UserAuth, "id" | "createdAt" | "isActive">): Promise<UserAuth> {
+  async createUser(
+    entityUser: Omit<UserAuth, "id" | "createdAt" | "isActive">,
+  ): Promise<UserAuth> {
     const newUser: UserAuth = {
       id: this.users.length + 1,
       name: entityUser.name,
@@ -36,5 +53,4 @@ export class AuthRepository implements AuthInterface {
     fs.writeFileSync(usersFilePath, JSON.stringify(this.users, null, 2));
     return newUser;
   }
-
 }

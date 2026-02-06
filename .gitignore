@@ -1,6 +1,31 @@
 # Created by https://www.toptal.com/developers/gitignore/api/node,macos
 # Edit at https://www.toptal.com/developers/gitignore?templates=node,macos
 
+# --- Base de Datos SQLite ---
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# --- Prisma ---
+# No ignoramos la carpeta 'prisma' (porque tiene tu schema), 
+# pero sí las variables de entorno locales.
+.env
+.env.test
+.env.sample
+
+# --- Node / TypeScript ---
+node_modules/
+dist/
+build/
+npm-debug.log*
+pnpm-debug.log*
+
+# --- Logs y Otros ---
+logs
+*.log
+.DS_Store
+
 ### macOS ###
 # General
 .DS_Store
@@ -175,3 +200,4 @@ dist
 .svelte-kit
 
 # End of https://www.toptal.com/developers/gitignore/api/node,macos
+/src/generated/prisma
